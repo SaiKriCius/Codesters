@@ -6,6 +6,9 @@ const app = express();
 
 const __dirname = path.resolve();
 
+app.get("/homepage", (req, res) => {
+    res.status(200).json({msg: "Success from server"}); 
+}); 
 app.get("/", (req, res) => {
     res.status(200).json({msg: "Success from server"}); 
 }); 
