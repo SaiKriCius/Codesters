@@ -7,10 +7,10 @@ const app = express();
 const __dirname = path.resolve();
 
 app.get("/homepage", (req, res) => {
-    res.status(200).json({msg: "Success from server"}); 
+    res.status(200).json({msg: "You are at homepage"}); 
 }); 
-app.get("/", (req, res) => {
-    res.status(200).json({msg: "Success from server"}); 
+app.get("/login", (req, res) => {
+    res.status(200).json({msg: "Login is Successfull from server"}); 
 }); 
 
 
@@ -18,8 +18,8 @@ app.get("/", (req, res) => {
 if(ENV.NODE_ENV === "production"){
     app.use(express.static(path.join(__dirname,"../frontend/dist")));
 
-    app.get("*",(req,res) =>{
-        res.sendFile(path.join(__dirname,"../frontend", "dist", "index.html"));
+    app.get("/{*any}",(req,res) =>{
+        res.sendFile(path.join(__dirname,"../frontend/dist/index.html"));
     });
 };
 
